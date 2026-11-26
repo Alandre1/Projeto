@@ -1,0 +1,671 @@
+/* ============================
+    RESET E BODY
+  ============================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* ============================
+  MENU FIXO
+============================ */
+.menu {
+    width: 100%;
+    background: #2c2c2c;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0 16px;
+    height: 56px;
+    z-index: 1000;
+}
+
+.menu ul.lista-menu {
+    display: flex;
+    list-style: none;
+}
+
+.menu ul.lista-menu li {
+    margin-right: 16px;
+}
+
+.menu a {
+    display: block;
+    color: #f1f1f1;
+    text-decoration: none;
+    padding: 8px 16px;
+    font-size: 1.05rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+    background: #23272a;
+    color: #00bfff;
+}
+
+/* ============================
+  BOTÕES NAVBAR
+============================ */
+.btn-topico {
+    background: linear-gradient(90deg, #3498db 0%, #6dd5fa 100%);
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-topico:hover {
+    background: linear-gradient(90deg, #6dd5fa 0%, #3498db 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 16px rgba(52,152,219,0.25);
+}
+
+/* ============================
+  BARRA DE PESQUISA
+============================ */
+.busca-menu {
+    align-items: center;
+    background: #232526;
+    border-radius: 8px;
+    padding: 4px 8px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.busca-menu input[type="text"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #f1f1f1;
+    padding: 6px 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.busca-menu button {
+    background: none;
+    border: none;
+    color: #00bfff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+/* ============================
+  CONTEÚDO PRINCIPAL
+============================ */
+.conteudo-forum {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 24px;
+    padding: 80px 16px 16px 16px; /* espaço para menu fixo */
+    box-sizing: border-box;
+}
+
+/* Área central */
+.area-posts {
+    flex: 3;
+    background: #232526;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    
+    /* Scroll para a área de posts */
+    overflow-y: auto;
+
+    -ms-overflow-style: none; /* IE e Edge antigos */
+}
+
+.area-posts::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+/* Lateral direita */
+.lateral-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    padding: 0;
+    background: transparent;
+}
+
+.lateral-direita h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #00bfff;
+}
+
+.img-legenda {
+    max-width: 80px;
+    display: block;
+    margin: 0 auto 16px auto;
+}
+
+/* ============================
+  NAV DIREITA (USER, NOTIFICAÇÕES)
+============================ */
+.nav-direita {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+/* Avatar */
+.user-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #00bfff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.user-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 191, 255, 0.5);
+}
+
+/* Dropdown */
+.user-menu {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: #232526;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    list-style: none;
+    padding: 8px 0;
+    min-width: 140px;
+    z-index: 1001;
+}
+
+.dropdown li a {
+    display: block;
+    padding: 8px 16px;
+    color: #f1f1f1;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dropdown li a:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+/* Notificação */
+.notification-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.notification-icon {
+    font-size: 20px;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.notification-icon:hover {
+    transform: scale(1.2);
+}
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #ff3b3b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 30px;
+    right: 0;
+    width: 250px;
+    background: #232526;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1001;
+}
+
+.notification-dropdown ul {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+}
+
+.notification-dropdown ul li a {
+    display: block;
+    padding: 8px 16px;
+    color: #f1f1f1;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.notification-dropdown ul li a:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+/* ============================
+  POSTS DO FEED
+============================ */
+.post-card {
+    position: relative;
+    overflow: visible;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.post-card:hover {
+    background: rgba(255,255,255,0.04);
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+/* Cabeçalho do post */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.post-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00bfff;
+}
+
+.post-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.post-name {
+    font-weight: 600;
+    color: #00bfff;
+}
+
+.post-time {
+    color: #777;
+    font-size: 0.85rem;
+}
+
+/* Título do post */
+.post-title {
+    margin-bottom: 10px;
+}
+
+.post-title a {
+    color: #f1f1f1;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.post-title a:hover {
+    color: #00bfff;
+}
+
+/* Texto do post */
+.post-text {
+    font-size: 0.95rem;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* IMAGEM DO POST */
+.post-image {
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+    max-height: 300px;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid #333;
+}
+
+.post-image img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.post-image:hover img {
+    transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    .post-image {
+        max-height: 200px;
+    }
+    
+    .post-image img {
+        max-height: 200px;
+    }
+}
+
+/* Ações do post */
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.post-actions i {
+    font-size: 20px;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.post-actions i:hover {
+    transform: scale(1.2);
+}
+
+.like-icon.liked {
+    color: red;
+    animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+.like-count,
+.comment-count {
+    font-size: 14px;
+    color: #bbbbbb;
+    margin-left: 4px;
+}
+
+/* ============================
+  LATERAL DIREITA - BOXES
+============================ */
+.lateral-direita .box-lateral {
+    background: #232526;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.usuario-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.info-usuario {
+    flex: 1;
+}
+
+.user-score {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* ============================
+  OPÇÕES (TRÊS PONTOS)
+============================ */
+.post-options {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1001;
+}
+
+.options-btn {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+}
+
+.options-btn:hover {
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+}
+
+.options-menu {
+    position: fixed;
+    display: none;
+    min-width: 140px;
+    background: #232526;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    padding: 6px;
+    z-index: 9999;
+    transition: opacity 0.12s ease;
+    opacity: 0;
+}
+
+.options-menu.show {
+    display: block;
+    opacity: 1;
+}
+
+.options-menu button {
+    background: none;
+    border: none;
+    color: #f1f1f1;
+    padding: 8px 10px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.options-menu button:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+body.options-open .post-card:hover {
+    transform: none !important;
+}
+
+/* ============================
+  MODAL DE CONFIRMAÇÃO
+============================ */
+.confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.55);
+    z-index: 200000;
+    padding: 20px;
+}
+
+.confirm-backdrop.show {
+    display: flex;
+}
+
+.confirm-modal {
+    width: 360px;
+    max-width: 100%;
+    background: #1f1f1f;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+    color: #f1f1f1;
+    transform: translateY(0);
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    outline: none;
+}
+
+.confirm-modal h3 {
+    margin: 0 0 8px 0;
+    color: #00bfff;
+    font-size: 1.05rem;
+}
+
+.confirm-modal p {
+    margin: 0 0 14px 0;
+    color: #cfcfcf;
+    font-size: 0.95rem;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #ddd;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-confirm {
+    background: linear-gradient(90deg, #ff5a5a, #ff3b3b);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-cancel:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+.btn-confirm:hover {
+    filter: brightness(0.95);
+}
+
+.btn-cancel:focus,
+.btn-confirm:focus {
+    outline: 2px solid rgba(0,191,255,0.25);
+    outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+    .confirm-modal {
+        width: calc(100% - 32px);
+        padding: 14px;
+    }
+}
+.imagens-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.imagem-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Para 2 imagens */
+.imagens-grid[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Para 1 imagem */
+.imagens-grid[data-count="1"] {
+    grid-template-columns: 1fr;
+}
+
+/* Ajuste especial para 1 imagem - mostrar conteúdo inteiro */
+.imagens-grid[data-count="1"] .imagem-item img {
+    object-fit: contain;
+    max-height: 400px;
+    width: auto;
+    margin: 0 auto;
+}
+
+/* Estilo para mensagem de imagem não encontrada */
+.imagem-nao-encontrada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: #f8f9fa;
+    color: #666;
+    text-align: center;
+    font-size: 12px;
+    height: 100%;
+}
+
+.imagem-nao-encontrada i {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #ccc;
+}

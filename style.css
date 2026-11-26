@@ -1,0 +1,102 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Fundo da tela com imagem */
+body {
+  background: linear-gradient(135deg, rgba(35,37,38,0.5) 0%, rgba(65,67,69,0.5) 100%), url('99006976-download-vintage-abstract-black-white.jpg');
+  background-size: cover;
+  background-blend-mode: multiply;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInBg 1.5s ease;
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Caixa do formulário */
+.caixalogin {
+  background: rgba(255, 255, 255, 0.05); /* Fundo quase transparente */
+  backdrop-filter: blur(12px);
+  padding: 40px 32px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.10);
+  width: 340px;
+  border: 1px solid rgba(255,255,255,0.10);
+  transition: box-shadow 0.3s, opacity 0.3s, transform 0.3s;
+  opacity: 1;
+  transform: scale(1);
+}
+.caixalogin.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+  position: absolute;
+}
+.caixalogin:not(.hidden) {
+  animation: fadeInForm 0.5s;
+}
+@keyframes fadeInForm {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Título do formulário */
+.caixalogin h2 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 24px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* Campos de texto (usuário e senha) */
+.caixalogin input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-radius: 7px;
+  border: none;
+  background: rgba(255,255,255,0.25);
+  color: #232526;
+  font-size: 1rem;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.caixalogin input:focus {
+  background: rgba(255,255,255,0.45);
+  outline: none;
+  box-shadow: 0 0 0 2px #3498db55;
+}
+
+/* Botão de entrar */
+.caixalogin button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #3498db 0%, #6dd5fa 100%);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(52,152,219,0.15);
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.2s;
+}
+.caixalogin button:hover {
+  background: linear-gradient(90deg, #6dd5fa 0%, #3498db 100%);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 16px rgba(52,152,219,0.25);
+}

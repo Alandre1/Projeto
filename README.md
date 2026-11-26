@@ -1,10 +1,15 @@
-[README.md](https://github.com/user-attachments/files/35469844/README.md)
 # KYDRA — Fórum Online
 
 Fórum web completo feito em **PHP + MySQL**, com cadastro e login, tópicos com imagens, comentários com respostas, perfis, notificações em tempo real e painel de moderação. O layout segue o estilo das redes sociais (timeline) e é **responsivo**: funciona no computador, no tablet e no celular.
 
 > Projeto desenvolvido por **Alandre Nascimento** para praticar desenvolvimento web full stack.
 
+<!-- Coloque aqui os prints do fórum (crie a pasta docs/ e salve as imagens nela):
+![Feed no computador](docs/feed.png)
+![Versão celular](docs/celular.png)
+-->
+
+---
 
 ## Funcionalidades
 
@@ -112,6 +117,7 @@ projeto/
 ## Próximos passos
 
 - Curtidas em tópicos e comentários
+- Editar comentários
 - Menções com `@usuario`
 - Carregar mais tópicos ao rolar (rolagem infinita)
 - Publicar online

@@ -1,0 +1,279 @@
+/* =====================================================================
+   kydra.css - layout novo estilo Twitter, mantendo as cores do fórum
+
+   Carrego ele DEPOIS dos CSS antigos (EstiloMenu.css, topico.css...).
+   No CSS a regra que vem por último ganha, então consigo ajustar o visual
+   sem mexer nos arquivos antigos.
+   !important só onde o CSS antigo era mais forte e precisava ganhar dele.
+
+   Tamanhos de tela (os @media no fim):
+     > 1100px     -> menu lateral completo (ícone + texto)
+     700 a 1100px -> menu lateral só com ícones (tablet)
+     < 700px      -> sem menu lateral, barra de ícones embaixo (celular)
+   ===================================================================== */
+
+/* ---------- variáveis: cores e medidas do arquivo todo ----------
+   trocando aqui muda em todo lugar. uso com var(--azul) */
+:root {
+    --borda: #2f3336;   /* cinza das linhas separadoras */
+    --caixa: #1b1c1d;   /* fundo das caixas (feed, perfil, laterais) */
+    --azul: #00bfff;    /* azul que o fórum já usava */
+    --suave: #8b98a5;   /* cinza claro pra texto secundário (hora etc.) */
+    --lateral: 250px;   /* largura do menu lateral */
+}
+
+/* empurro a página pra direita pra não ficar embaixo do menu lateral fixo */
+body { padding-left: var(--lateral); }
+
+/* qualquer coisa com o atributo "hidden" some de verdade
+   (o JS usa isso pra esconder a bolinha quando tem 0 notificações) */
+[hidden] { display: none !important; }
+
+
+/* =====================================================================
+   BARRA DO TOPO (a original, só ajustada)
+   ===================================================================== */
+
+/* fundo meio transparente + blur, igual Twitter. transition deixa o esconder suave */
+.menu { background: rgba(28,28,28,.85) !important; backdrop-filter: blur(12px); border-bottom: 1px solid var(--borda); transition: transform .25s; }
+
+/* o JS coloca essa classe quando rolo pra baixo no celular: sobe o topo pra fora da tela */
+.menu.kd-oculto { transform: translateY(-100%); }
+
+/* escondo "Página inicial", "Feedback" e "+ Criar Tópico" do topo,
+   porque agora eles ficam no menu lateral (no topo sobra só o logo KYDRA) */
+.menu .lista-menu li:not(:first-child), .nav-direita .btn-topico { display: none; }
+
+/* busca arredondada, campo de texto ocupando o espaço todo */
+.busca-menu { display: flex; border-radius: 99px !important; }
+.busca-menu form { flex: 1; }
+.busca-menu input { width: 100%; }
+
+/* foto do canto do topo.
+   o CSS antigo tinha overflow: hidden (corta o que sai da bolinha) e isso cortava
+   o selo "M"/"A" de moderador. deixei visible e quem fica redonda é a imagem.
+   obs: só no #userIcon! o avatar do ranking também usa .user-icon e a foto dele vazava */
+#userIcon { position: relative; overflow: visible !important; }
+
+/* border-radius 50% = redondo | object-fit cover = preenche sem esticar a foto */
+#userIcon img, .user-avatar { border-radius: 50%; object-fit: cover; }
+
+
+/* =====================================================================
+   MENU LATERAL (vem do navegacao.php)
+   ===================================================================== */
+
+/* fixed = fica parado mesmo rolando a página. top 56px = começa logo abaixo do topo.
+   flex column = itens um embaixo do outro */
+.kd-sidebar {
+    position: fixed; top: 56px; bottom: 0; left: 0; width: var(--lateral);
+    padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
+    border-right: 1px solid var(--borda); background: #121212; z-index: 900;
+}
+
+/* cada item (Início, Notificações...): ícone + texto lado a lado, formato de pílula */
+.kd-link { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 99px; color: #f1f1f1; text-decoration: none; font-size: 1.1rem; }
+.kd-link:hover { background: rgba(255,255,255,.07); }      /* hover: fundo clarinho */
+.kd-link.ativo { color: var(--azul); font-weight: 700; }   /* página atual: azul e negrito */
+
+/* relative no ícone é a referência pra bolinha de notificação ficar em cima dele */
+.kd-link i { position: relative; width: 24px; text-align: center; }
+
+/* nome/foto no fim do menu. margin-top: auto empurra pro rodapé */
+.kd-usuario { margin-top: auto; font-weight: 600; }
+.kd-usuario img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--azul); }
+
+/* botão "Criar Tópico" com o mesmo degradê do botão original */
+.kd-criar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 99px; color: #fff !important; font-weight: 700; text-decoration: none; background: linear-gradient(90deg, #3498db, #6dd5fa); }
+
+/* bolinha azul com o nº de notificações.
+   absolute + top/right = fica em cima do canto do ícone do sino */
+.kd-badge { position: absolute; top: -8px; right: -10px; min-width: 18px; padding: 0 4px; border-radius: 99px; background: var(--azul); color: #fff; font: 700 11px/18px sans-serif; border: 2px solid #121212; }
+
+
+/* =====================================================================
+   CONTEÚDO DO MEIO (feed) + COLUNA DA DIREITA
+   ===================================================================== */
+
+/* limita a largura total e alinha as colunas pelo topo */
+.conteudo-forum { max-width: 1020px !important; align-items: flex-start; }
+
+/* área central até 660px.
+   overflow visible tira a rolagem própria que ela tinha: agora rola a página inteira (mais natural) */
+.area-posts { flex: 1 1 600px !important; max-width: 660px; min-width: 0; overflow: visible !important; }
+
+/* mesmo visual de caixa (fundo, borda fina, cantos redondos) pro feed, laterais e perfil */
+.area-posts, .lateral-direita .box-lateral, .profile-container { background: var(--caixa) !important; border: 1px solid var(--borda); border-radius: 16px !important; }
+
+/* coluna da direita com 320px. sticky = "gruda" no topo enquanto o feed rola */
+.lateral-direita { flex: 0 0 320px !important; position: sticky; top: 72px; }
+
+/* o Menu.php tem uns <div style="height:16px"> só pra dar espaço entre as caixas.
+   o gap já faz isso, então escondo (senão ficava um buraco grande) */
+.lateral-direita > div[style*="height"] { display: none; }
+
+/* perfil tinha largura fixa de 600px (quebrava no celular), agora se adapta */
+.profile-container { width: 100% !important; max-width: 640px; }
+
+/* tabelas da moderação: se não couber, rola pro lado em vez de quebrar */
+.usuarios-table { overflow-x: auto; }
+
+/* bio do perfil + o "Editar bio" (que é um <details>) */
+.kd-bio { margin: 12px 0 0; color: #d7d7d7; line-height: 1.4; }
+.kd-bio-editar summary { margin-top: 8px; color: var(--azul); cursor: pointer; font-size: .85rem; list-style: none; }   /* list-style tira a setinha */
+.kd-bio-editar textarea { width: 100%; margin-top: 8px; padding: 10px; background: #121212; color: #f1f1f1; border: 1px solid var(--borda); border-radius: 10px; resize: vertical; font: inherit; }
+.kd-bio-editar button { margin-top: 6px; padding: 6px 16px; border: 0; border-radius: 99px; background: #3498db; color: #fff; font-weight: 700; cursor: pointer; }
+
+
+/* =====================================================================
+   FEED ESTILO TIMELINE (só no Menu.php)
+   Menu.php usa <section class="area-posts"> e topico.php usa <div class="area-posts">,
+   por isso começo as regras com "section." -> só pegam o feed
+   ===================================================================== */
+
+/* tiro o espaço interno pra os posts encostarem nas bordas (tipo lista) */
+section.area-posts { padding: 0 !important; gap: 0 !important; min-height: 0 !important; overflow: hidden !important; }
+
+/* cada post vira uma "linha": sem caixa própria, só uma linha embaixo.
+   padding-left 72px = espaço reservado pro avatar na esquerda */
+section.area-posts > .post-card { margin: 0 !important; padding: 14px 16px 10px 72px !important; border: 0 !important; border-bottom: 1px solid var(--borda) !important; border-radius: 0 !important; cursor: pointer; }
+
+/* hover no post: só clareia o fundo (o antigo dava um "pulinho") */
+section.area-posts > .post-card:hover { transform: none !important; background: rgba(255,255,255,.03) !important; }
+
+/* tiro o avatar do lugar e coloco na coluna da esquerda do post */
+section.area-posts .post-header > a { position: absolute; left: 16px; top: 14px; }
+
+/* nome, selo MOD e hora na mesma linha (antes era um embaixo do outro) */
+section.area-posts .post-info { flex-direction: row !important; flex-wrap: wrap; align-items: center; }
+section.area-posts .post-name { color: #f1f1f1; font-weight: 700; }
+
+/* fotos do post com cantos arredondados e borda fina */
+section.area-posts .imagens-grid { border-radius: 16px; border: 1px solid var(--borda); }
+
+.post-time { color: var(--suave); }   /* hora do post em cinza */
+
+/* caixa "Resultados da busca por..." era branca, deixei no tema escuro */
+.resultado-busca { background: #232526 !important; margin: 12px !important; }
+.resultado-busca h3 { color: #f1f1f1 !important; }
+
+/* comentário aberto por notificação: fica azulado um tempo e volta ao normal.
+   @keyframes = a animação: de 0% a 60% do tempo fica azul, depois some */
+.kd-destaque { animation: kd-piscar 2.5s; border-radius: 12px; }
+@keyframes kd-piscar { 0%, 60% { background: rgba(0,191,255,.15); } }
+
+
+/* =====================================================================
+   NOTIFICAÇÕES (dropdown do sino + página notificacoes.php)
+   ===================================================================== */
+
+/* caixa que abre ao clicar no sino */
+.notification-dropdown { width: 360px !important; max-width: calc(100vw - 16px); top: 42px !important; padding: 0 !important; background: var(--caixa) !important; border: 1px solid var(--borda); border-radius: 16px !important; overflow: hidden; }
+
+/* bolinha do número no sino do topo: azul e redonda */
+.notification-count { background: var(--azul) !important; border-radius: 99px !important; }
+
+/* cabeçalho: "Notificações" na esquerda, "Marcar todas" na direita (space-between) */
+.kd-notif-topo, .kd-pagina-topo { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--borda); }
+
+/* altura máxima: com muita notificação rola dentro da caixa */
+.kd-lista { max-height: 380px; overflow-y: auto; }
+
+/* cada notificação: ícone + texto lado a lado.
+   o ".menu .kd-notif" é porque o CSS antigo tem ".menu a" (todo link do topo vira bloco)
+   e ganhava dessa regra; com .menu na frente a minha vence */
+.menu .kd-notif, .kd-notif { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--borda); color: #f1f1f1; text-decoration: none; font-size: .92rem; }
+.menu .kd-notif:hover, .kd-notif:hover { background: rgba(255,255,255,.04); color: #f1f1f1; }
+.kd-notif i { color: var(--azul); margin-top: 3px; }                        /* ícone azul */
+.kd-notif span { flex: 1; }                                                  /* texto ocupa o que sobrar */
+.kd-notif small { display: block; color: var(--suave); margin-top: 3px; }   /* "há 5 min" embaixo */
+
+/* não lida: fundo azulado + bolinha azul no canto.
+   ::after cria um elemento "fantasma" depois do conteúdo (aqui é a bolinha) */
+.kd-notif.nao-lida { background: rgba(0,191,255,.07); }
+.kd-notif.nao-lida::after { content: ''; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--azul); }
+
+.kd-vazio { padding: 28px; text-align: center; color: var(--suave); }   /* "Nenhuma notificação" */
+
+/* "Ver todas" no fim do dropdown */
+.menu .kd-ver-todas { display: block; padding: 12px; text-align: center; color: var(--azul); }
+
+/* "Marcar todas como lidas" com cara de link azul */
+.kd-notif-topo button, .kd-pagina-topo button { background: none; border: 0; color: var(--azul); cursor: pointer; }
+
+/* ---------- página notificacoes.php ---------- */
+
+/* caixa central (margin 72px em cima pra não ficar embaixo do topo) */
+.kd-pagina { max-width: 660px; margin: 72px auto 24px; background: var(--caixa); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; }
+.kd-pagina h1 { font-size: 1.3rem; }
+.kd-pagina .kd-lista { max-height: none; }   /* aqui a lista não tem limite de altura */
+
+/* abas "Todas" / "Não lidas" dividindo a largura igual (flex: 1) */
+.kd-abas { display: flex; border-bottom: 1px solid var(--borda); }
+.kd-abas button { flex: 1; padding: 14px; background: none; border: 0; color: var(--suave); font-weight: 600; cursor: pointer; }
+
+/* aba escolhida: texto branco + risco azul embaixo (feito com sombra interna) */
+.kd-abas .ativa { color: #f1f1f1; box-shadow: inset 0 -4px 0 var(--azul); }
+
+/* menu da foto na página de notificações usa a tag <details> (abre/fecha sozinha, sem JS).
+   tiro a setinha padrão dela e mostro o menu quando tá aberta ([open]) */
+details.user-menu summary { list-style: none; }
+details.user-menu[open] .dropdown { display: block; }
+
+/* botão "voltar ao topo": no canto, invisível (opacity 0) até rolar.
+   pointer-events none = invisível não dá pra clicar sem querer */
+.kd-topo { position: fixed; right: 20px; bottom: 24px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #3498db; color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 950; }
+.kd-topo.visivel { opacity: 1; pointer-events: auto; }   /* o JS coloca essa classe depois de rolar */
+
+
+/* =====================================================================
+   TABLET (até 1100px)
+   @media (max-width: X) = as regras de dentro só valem em telas até X de largura
+   ===================================================================== */
+@media (max-width: 1100px) {
+    :root { --lateral: 76px; }                                          /* menu lateral estreito... */
+    .kd-sidebar span, .lateral-direita { display: none !important; }    /* ...sem textos, e some a coluna da direita */
+    .kd-link, .kd-criar { justify-content: center; padding: 12px; }     /* ícones centralizados */
+    .conteudo-forum { justify-content: center; }                        /* feed no meio */
+
+    /* o topico.css empilha as colunas nessa largura e o "600px" do flex
+       virava ALTURA fixa, cortando os comentários. auto = cresce com o conteúdo */
+    .area-posts { flex: 1 1 auto !important; }
+}
+
+
+/* =====================================================================
+   CELULAR (até 700px)
+   ===================================================================== */
+
+.kd-bottombar { display: none; }   /* fora do celular a barra de baixo não aparece */
+
+@media (max-width: 700px) {
+    body { padding: 0 0 60px; }       /* sem espaço do menu lateral + espaço embaixo pra barra não cobrir nada */
+    .kd-sidebar { display: none; }    /* some o menu lateral */
+
+    /* topo mais apertado, busca estica no espaço livre */
+    .menu { padding: 0 10px !important; gap: 8px; }
+    .busca-menu { display: flex !important; flex: 1; min-width: 0; }
+    .menu .lista-menu a { padding: 6px 2px !important; }
+
+    /* barra de ícones fixa no rodapé (mesmo efeito transparente do topo) */
+    .kd-bottombar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 58px; align-items: center; justify-content: space-around; background: rgba(18,18,18,.93); backdrop-filter: blur(12px); border-top: 1px solid var(--borda); z-index: 1000; }
+    .kd-bottombar a { flex: 1; text-align: center; color: #f1f1f1; font-size: 1.3rem; }   /* cada ícone com o mesmo espaço */
+    .kd-bottombar i { position: relative; }                                              /* referência pra bolinha do sino */
+    .kd-bottombar img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid var(--azul); }   /* foto = perfil */
+    .kd-bottombar .kd-criar { flex: 0 0 46px; height: 46px; margin: 0; padding: 0; border-radius: 50%; }   /* "+" redondo no meio */
+
+    /* no celular as caixas vão de ponta a ponta (sem cantos e bordas dos lados) */
+    .conteudo-forum { padding: 60px 0 8px !important; }
+    .area-posts, .profile-container, .kd-pagina { border-radius: 0 !important; border-left: 0; border-right: 0; }
+    div.area-posts { padding: 14px !important; }                         /* página do tópico */
+    section.area-posts > .post-card { padding-left: 64px !important; }   /* posts do feed mais apertados */
+    section.area-posts .post-header > a { left: 12px; }
+    .kd-pagina { margin-top: 60px; }
+
+    /* caixa do sino ocupa a largura da tela (8px de folga dos lados) */
+    .notification-dropdown { position: fixed !important; left: 8px !important; right: 8px !important; width: auto !important; top: 60px !important; }
+
+    .kd-topo { bottom: 76px; }   /* "voltar ao topo" sobe pra não ficar em cima da barra */
+}
